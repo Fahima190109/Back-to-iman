@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ReturnToIman.Api/ReturnToIman.Api.csproj" />
+    <Project Path="src/ReturnToIman.Application/ReturnToIman.Application.csproj" />
+    <Project Path="src/ReturnToIman.Domain/ReturnToIman.Domain.csproj" />
+    <Project Path="src/ReturnToIman.Infrastructure/ReturnToIman.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ReturnToIman.UnitTests/ReturnToIman.UnitTests.csproj" />
+  </Folder>
+</Solution>
