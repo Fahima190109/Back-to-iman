@@ -6,6 +6,12 @@ public class Category : BaseEntity
 {
     private Category() { } // EF Core
 
+//     CRUD	কোন constructor	কেন
+// Create	public Category("name")	তুমি নতুন অবজেক্ট বানাচ্ছ, নিয়ম চেক হয়
+// Read	private Category()	EF Core ডাটাবেস থেকে row পড়ে অবজেক্ট বানায়
+// Update	private Category()	আগে পড়ে (এখানেই লাগে), তারপর বদলায়
+// Delete	private Category()	আগে পড়ে (এখানেই লাগে), তারপর মোছে
+
     public Category(string name, string? icon = null, string? description = null)
     {
         Update(name, icon, description);
