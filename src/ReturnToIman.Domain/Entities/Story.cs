@@ -10,10 +10,13 @@ public class Story : BaseEntity
 {
     private Story() { } // EF Core
 
+    // [রহিমের গল্প: ধাপ ৩/৪] নিয়মের খাতা: ম্যানেজার new Story(...) লিখলে এই কোড চলে।
+    // পরের ধাপ: Repositories.cs-এর Add
     public Story(string title, string content, string authorName, Guid categoryId, Guid? authorId = null, string? summary = null)
     {
         Edit(title, content, summary, categoryId);
         SetAuthor(authorName, authorId);
+        // নতুন গল্প সবসময় "অপেক্ষায়" থাকে, সরাসরি প্রকাশ হয় না
         Status = StoryStatus.Pending;
     }
 

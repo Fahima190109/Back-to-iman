@@ -19,6 +19,8 @@ public class StoriesController(IStoryService stories) : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public Task<StoryDetailDto> ReadBySlug(string slug, CancellationToken ct) => stories.ReadBySlugAsync(slug, ct);
 
+    // [রহিমের গল্প: ধাপ ১/৪] ওয়েটার: রহিমের পাঠানো গল্প (request) হাতে নেয়।
+    // নিজে যাচাই করে না, শুধু ম্যানেজারকে দেয়। পরের ধাপ: Stories.cs-এর SubmitAsync
     /// <summary>"Share Your Story": submits a story for moderation (status Pending).</summary>
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
@@ -26,7 +28,9 @@ public class StoriesController(IStoryService stories) : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<StoryDetailDto>> Submit(SubmitStoryRequest request, CancellationToken ct)
     {
+        // ম্যানেজারকে দিলাম। await মানে কাজ শেষ হওয়া পর্যন্ত অপেক্ষা
         var created = await stories.SubmitAsync(request, ct);
+        // রহিমকে উত্তর: "জমা হয়েছে" (201)
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 

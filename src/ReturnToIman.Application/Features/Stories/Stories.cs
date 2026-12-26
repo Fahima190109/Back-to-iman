@@ -100,15 +100,21 @@ internal sealed class StoryService(
         return ToDetail(story);
     }
 
+    // [রহিমের গল্প: ধাপ ২/৪] ম্যানেজার: যাচাই করে, তারপর কাকে কী করতে হবে বলে।
+    // পরের ধাপ: Story.cs-এর constructor
     public async Task<StoryDetailDto> SubmitAsync(SubmitStoryRequest request, CancellationToken ct = default)
     {
+        // লেখা ঠিক আছে? শিরোনাম থাকতে হবে, গল্প অন্তত ৫০ অক্ষরের
         await submitValidator.EnsureValidAsync(request, ct);
         await EnsureCategoryExists(request.CategoryId, ct);
+        // লেখকের Id দেওয়া থাকলে দেখো সেই ইউজার সত্যিই আছে কি না
         if (request.AuthorId is { } authorId && await users.GetByIdAsync(authorId, ct) is null)
             throw new NotFoundException(nameof(User), authorId);
 
+        // গল্প তৈরি করো (Story.cs-এর নিয়ম মেনে)
         var story = new Story(request.Title, request.Content, request.AuthorName, request.CategoryId,
             request.AuthorId, request.Summary);
+        // Add = রাখার জন্য তৈরি করো, SaveChangesAsync = সত্যি সত্যি ডেটাবেসে রাখো
         stories.Add(story);
         await uow.SaveChangesAsync(ct);
 

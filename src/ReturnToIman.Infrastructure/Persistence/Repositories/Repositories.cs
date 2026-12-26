@@ -14,6 +14,8 @@ internal abstract class Repository<T>(AppDbContext db) : IRepository<T> where T 
     public virtual Task<T?> GetByIdAsync(Guid id, CancellationToken ct = default)
         => Db.Set<T>().FirstOrDefaultAsync(e => e.Id == id, ct);
 
+    // [রহিমের গল্প: ধাপ ৪/৪] স্টোরকিপার: ডেটাবেসের তালিকায় যোগ করে।
+    // T মানে যেকোনো জিনিস; এখানে T = Story
     public void Add(T entity) => Db.Set<T>().Add(entity);
     public void Remove(T entity) => Db.Set<T>().Remove(entity);
 }
