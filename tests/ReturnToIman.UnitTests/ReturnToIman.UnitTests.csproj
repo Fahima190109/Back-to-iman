@@ -20,6 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\ReturnToIman.Api\ReturnToIman.Api.csproj" />
     <ProjectReference Include="..\..\src\ReturnToIman.Application\ReturnToIman.Application.csproj" />
     <ProjectReference Include="..\..\src\ReturnToIman.Domain\ReturnToIman.Domain.csproj" />
     <ProjectReference Include="..\..\src\ReturnToIman.Infrastructure\ReturnToIman.Infrastructure.csproj" />

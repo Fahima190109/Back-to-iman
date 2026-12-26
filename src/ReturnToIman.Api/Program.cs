@@ -1,6 +1,8 @@
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Authentication;
 using ReturnToIman.Api.Infrastructure;
 using ReturnToIman.Application;
+using ReturnToIman.Application.Abstractions.Identity;
 using ReturnToIman.Infrastructure;
 using ReturnToIman.Infrastructure.Persistence;
 using Scalar.AspNetCore;
@@ -22,6 +24,16 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks().AddDbContextCheck<AppDbContext>();
 
+// ---- Who is calling? ---------------------------------------------------------
+// [কাজ ০-ক: ধাপ ৬/৬] সবাইকে যুক্ত করা: কেউ ICurrentUser চাইলে CurrentUser দাও।
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUser, CurrentUser>();
+
+var authentication = builder.Services.AddAuthentication();
+// নকল কার্ডের মেশিন শুধু Development-এ চলবে, আসল সাইটে নয়।
+if (builder.Environment.IsDevelopment())
+    authentication.AddScheme<AuthenticationSchemeOptions, TestLoginHandler>(TestLoginHandler.SchemeName, null);
+
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
                      ?? ["http://localhost:4200"];
 builder.Services.AddCors(options => options.AddPolicy(AngularCorsPolicy, policy =>
@@ -41,6 +53,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseCors(AngularCorsPolicy);
+// প্রতিটি রিকোয়েস্টে আগে দেখো কে এসেছে, তারপর কন্ট্রোলারে পাঠাও।
+app.UseAuthentication();
 
 app.MapControllers();
 app.MapHealthChecks("/health");
