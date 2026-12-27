@@ -1,0 +1,22 @@
+/*
+  [Angular শুরু: ধাপ ৫/৭] এই টুকরার সাজ
+  কেন: app.html-এ শুধু লেখা থাকে, রং বা মাপ থাকে না। সেগুলো এখানে।
+  এখানকার নিয়ম শুধু App-এ খাটে, অন্য কম্পোনেন্টে নয়।
+  আগের ধাপ: app.html, পরের ধাপ: styles.css
+*/
+header {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #ffffff;
+  background: #14532d;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.25rem;
+}
+
+p {
+  margin: 0.75rem 0 0;
+  font-size: 1.125rem;
+}

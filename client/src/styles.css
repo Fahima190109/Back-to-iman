@@ -1,0 +1,12 @@
+/*
+  [Angular শুরু: ধাপ ৬/৭] পুরো সাইটের সাজ
+  কেন: ফন্ট ও পটভূমির রং সব পেজে একই। একবার এখানে লিখলে প্রতি পেজে লিখতে হয় না।
+  আগের ধাপ: app/app.css, পরের ধাপ: app/app.spec.ts
+*/
+body {
+  margin: 0;
+  font-family: 'Noto Sans Bengali', 'Kohinoor Bangla', 'Bangla Sangam MN', system-ui, sans-serif;
+  line-height: 1.6;
+  color: #1f2937;
+  background: #fafaf9;
+}
