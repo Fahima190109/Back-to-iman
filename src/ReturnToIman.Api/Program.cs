@@ -63,7 +63,15 @@ app.MapHealthChecks("/health");
 app.MapGet("/api/ping", () => new { message = "API is running" }).WithName("Ping");
 
 if (app.Configuration.GetValue("Database:InitializeOnStartup", true))
+{
     await app.Services.InitializeDatabaseAsync();
+
+    // [নমুনা গল্প: ধাপ ২/২] অ্যাপ চালু হওয়ার সময় নমুনা গল্প রাখতে বলো।
+    // কেন শুধু Development-এ: আসল সাইটে মানুষ যেন বানানো গল্প না দেখে।
+    // আগের ধাপ: SampleStories.cs
+    if (app.Environment.IsDevelopment())
+        await app.Services.AddSampleStoriesAsync();
+}
 
 app.Run();
 

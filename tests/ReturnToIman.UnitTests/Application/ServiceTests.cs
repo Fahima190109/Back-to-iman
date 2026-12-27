@@ -84,6 +84,20 @@ public class ServiceTests : IAsyncLifetime
         Assert.Equal(1, stats.TotalViews);
     }
 
+    // [নমুনা গল্প: পরীক্ষা] দুবার চালালেও ৩টাই দেখা যায়, নতুনটা উপরে, আর অপেক্ষারটা দেখা যায় না।
+    [Fact]
+    public async Task Sample_stories_are_added_once_and_pending_one_is_hidden()
+    {
+        await _provider.AddSampleStoriesAsync();
+        await _provider.AddSampleStoriesAsync();
+        var stories = Get<IStoryService>();
+
+        var published = (await stories.GetPublishedAsync(new StoryQuery())).Items;
+        Assert.Equal(3, published.Count);
+        Assert.Equal("নমুনা: একটা আয়াত", published[0].Title);
+        Assert.Equal(4, (await stories.GetAllAsync(new StoryQuery())).TotalCount);
+    }
+
     [Fact]
     public async Task Invalid_story_fails_validation()
     {
