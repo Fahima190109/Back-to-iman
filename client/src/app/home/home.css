@@ -1,0 +1,43 @@
+/*
+  [গল্পের তালিকা: ধাপ ৪/৫] হোম পেজের সাজ
+  কেন: গল্পগুলো আলাদা আলাদা কার্ড হিসেবে দেখালে পড়তে সুবিধা।
+  আগের ধাপ: home.html, পরের ধাপ: app.routes.ts
+*/
+section {
+  max-width: 44rem; /* বড় স্ক্রিনেও লাইন যেন বেশি লম্বা না হয় */
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+}
+
+article {
+  margin-bottom: 1rem;
+  padding: 1.25rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+}
+
+h3 {
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere; /* লম্বা শব্দ যেন কার্ডের বাইরে না যায় */
+}
+
+article p {
+  margin: 0.5rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.category {
+  font-size: 0.875rem;
+  color: #166534;
+}
+
+footer {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: #4b5563;
+}

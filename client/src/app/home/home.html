@@ -1,0 +1,40 @@
+<!--
+  [গল্পের তালিকা: ধাপ ৩/৫] হোম পেজের লেখা
+  কেন: এখানে কোনো গল্প লেখা নেই। শুধু বলা আছে "যত গল্প আসে, প্রতিটার জন্য একটা কার্ড বানাও"।
+  তাই ব্যাকএন্ডে গল্প বাড়লে এই ফাইল বদলাতে হয় না।
+  আগের ধাপ: home.ts, পরের ধাপ: home.css
+-->
+<section>
+  <h2>নতুন গল্প</h2>
+
+  <!-- অবস্থা অনুযায়ী একটাই দেখাবে -->
+  @switch (status()) {
+    @case ('loading') {
+      <p role="status">গল্প আনা হচ্ছে...</p>
+    }
+    @case ('error') {
+      <p role="alert">গল্পগুলো আনা যায়নি। একটু পরে পেজটি আবার খুলুন।</p>
+    }
+    @case ('ready') {
+      <!-- @for = প্রতিটা গল্পের জন্য একবার। {{ }}-এর জায়গায় আসল তথ্য বসে। -->
+      @for (story of stories(); track story.id) {
+        <article>
+          <span class="category">{{ story.categoryName }}</span>
+          <h3>{{ story.title }}</h3>
+          @if (story.summary) {
+            <p>{{ story.summary }}</p>
+          }
+          <footer>
+            {{ story.authorName }}
+            @if (story.publishedAt) {
+              · {{ banglaDate(story.publishedAt) }}
+            }
+          </footer>
+        </article>
+      } @empty {
+        <!-- একটাও গল্প না থাকলে -->
+        <p>এখনো কোনো গল্প প্রকাশ হয়নি।</p>
+      }
+    }
+  }
+</section>
