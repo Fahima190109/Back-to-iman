@@ -1,0 +1,70 @@
+/*
+  [গল্প জমা: ধাপ ৪/৬] ফর্মের সাজ
+  কেন: ঘরগুলো পরপর নিচে নিচে থাকলে মোবাইলেও পূরণ করা সহজ।
+  আগের ধাপ: submit-story.html, পরের ধাপ: app.routes.ts
+*/
+section {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+}
+
+.advice {
+  margin: 0 0 1.5rem;
+  color: #4b5563;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  box-sizing: border-box; /* ভেতরের ফাঁকসহ মাপ, নাহলে ঘর পেজের বাইরে চলে যায় */
+  width: 100%;
+  padding: 0.75rem;
+  font: inherit;
+  color: inherit;
+  background: #ffffff;
+  border: 1px solid #6b7280;
+  border-radius: 0.5rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ভুল থাকলে ঘরের দাগ লাল */
+[aria-invalid='true'] {
+  border-color: #b91c1c;
+}
+
+.error {
+  min-height: 1.5rem; /* আগে থেকে জায়গা রাখা, যেন ভুল দেখালে ফর্ম লাফ না দেয় */
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.9375rem;
+  color: #b91c1c;
+}
+
+button {
+  padding: 0.75rem 2rem;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: #14532d;
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}

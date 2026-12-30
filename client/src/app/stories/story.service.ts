@@ -26,6 +26,24 @@ export interface StoryPage {
   items: StorySummary[];
 }
 
+// [গল্প জমা: ধাপ ১/৬] ব্যাকএন্ডে গল্প পাঠানো
+// কেন এই ফাইলে: গল্প নিয়ে ব্যাকএন্ডের সাথে সব কথা এখান দিয়েই হয়। আগে শুধু আনত, এখন পাঠাতেও পারে।
+// পরের ধাপ: submit-story/submit-story.ts
+
+// ফর্মের তালিকায় দেখানোর জন্য ক্যাটাগরির নাম আর আইডি
+export interface Category {
+  id: string;
+  name: string;
+}
+
+// জমা দিতে ব্যাকএন্ডের যা যা লাগে (Stories.cs-এর SubmitStoryRequest)
+export interface NewStory {
+  authorName: string;
+  title: string;
+  categoryId: string;
+  content: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class StoryService {
   // HttpClient = Angular-এর তৈরি জিনিস, যা অন্য ঠিকানা থেকে তথ্য আনতে পারে
@@ -34,5 +52,15 @@ export class StoryService {
   // সবচেয়ে নতুন ১০টি প্রকাশিত গল্প। কোনগুলো প্রকাশিত, সেটা ব্যাকএন্ড ঠিক করে, আমরা না।
   getPublished(): Observable<StoryPage> {
     return this.http.get<StoryPage>(`${API_URL}/stories`);
+  }
+
+  // [গল্প জমা] ফর্মে কোন কোন ক্যাটাগরি দেখাব
+  getCategories(): Observable<Category[]> {
+    return this.http.get<Category[]>(`${API_URL}/categories`);
+  }
+
+  // [গল্প জমা] get = আনা, post = পাঠানো। এটা StoriesController.cs-এর Submit-এ যায় ("রহিমের গল্প" ধাপ ১)।
+  submit(story: NewStory): Observable<unknown> {
+    return this.http.post(`${API_URL}/stories`, story);
   }
 }

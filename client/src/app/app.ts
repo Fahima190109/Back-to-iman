@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 // [Angular শুরু: ধাপ ৩/৭] পরিচয়পত্র
 // কেন: Angular-কে জানাতে হয় App কোথায় বসবে, কী দেখাবে আর দেখতে কেমন হবে।
@@ -8,7 +8,7 @@ import { RouterOutlet } from '@angular/router';
 //   styleUrl    = দেখতে কেমন হবে
 // আগের ধাপ: main.ts, পরের ধাপ: app.html
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterLink, RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

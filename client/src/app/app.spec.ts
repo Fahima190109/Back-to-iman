@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
 
 // [Angular শুরু: ধাপ ৭/৭] ইউনিট টেস্ট
@@ -7,6 +8,8 @@ import { App } from './app';
 // আগের ধাপ: styles.css, এটাই শেষ।
 describe('App', () => {
   it('shows the site name', async () => {
+    // হেডারে লিংক আছে, তাই Router লাগে। পেজ লাগে না, তাই তালিকা খালি।
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const page = fixture.nativeElement as HTMLElement;

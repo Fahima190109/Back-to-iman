@@ -1,0 +1,95 @@
+<!--
+  [গল্প জমা: ধাপ ৩/৬] ফর্মের লেখা
+  কেন: মানুষ যে ঘরগুলো পূরণ করবে সেগুলো এখানে।
+  formControlName="title" মানে এই ঘরটা submit-story.ts-এর title ঘরের সাথে জোড়া।
+  আগের ধাপ: submit-story.ts, পরের ধাপ: submit-story.css
+-->
+<section>
+  @if (status() === 'sent') {
+    <!-- জমা হয়ে গেলে ফর্মের বদলে এটা -->
+    <div role="status">
+      <h2>আপনার গল্প জমা হয়েছে</h2>
+      <p>গল্পটি এখন অনুমোদনের অপেক্ষায়। অনুমোদন পেলে হোম পেজে দেখা যাবে।</p>
+    </div>
+    <a routerLink="/">হোমে ফিরে যান</a>
+  } @else {
+    <h2>আপনার গল্প লিখুন</h2>
+    <p class="advice">
+      নিরাপত্তার জন্য ঠিকানা, ফোন নম্বর বা কর্মস্থলের নাম লিখবেন না।
+    </p>
+
+    <!-- (ngSubmit) = "জমা দিন" চাপলে submit() চালাও -->
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label for="authorName">আপনার নাম</label>
+      <input
+        id="authorName"
+        formControlName="authorName"
+        autocomplete="name"
+        aria-describedby="authorName-error"
+        [attr.aria-invalid]="hasError('authorName')"
+      />
+      <p class="error" id="authorName-error">
+        @if (hasError('authorName')) {
+          নাম লিখুন, ১০০ অক্ষরের মধ্যে।
+        }
+      </p>
+
+      <label for="title">গল্পের শিরোনাম</label>
+      <input
+        id="title"
+        formControlName="title"
+        aria-describedby="title-error"
+        [attr.aria-invalid]="hasError('title')"
+      />
+      <p class="error" id="title-error">
+        @if (hasError('title')) {
+          শিরোনাম লিখুন, ২০০ অক্ষরের মধ্যে।
+        }
+      </p>
+
+      <label for="categoryId">ক্যাটাগরি</label>
+      <select
+        id="categoryId"
+        formControlName="categoryId"
+        aria-describedby="categoryId-error"
+        [attr.aria-invalid]="hasError('categoryId')"
+      >
+        <option value="">বেছে নিন</option>
+        @for (category of categories(); track category.id) {
+          <option [value]="category.id">{{ category.name }}</option>
+        }
+      </select>
+      <p class="error" id="categoryId-error">
+        @if (categoriesFailed()) {
+          ক্যাটাগরি আনা যায়নি। একটু পরে পেজটি আবার খুলুন।
+        } @else if (hasError('categoryId')) {
+          একটি ক্যাটাগরি বেছে নিন।
+        }
+      </p>
+
+      <label for="content">আপনার গল্প</label>
+      <textarea
+        id="content"
+        formControlName="content"
+        rows="10"
+        aria-describedby="content-error"
+        [attr.aria-invalid]="hasError('content')"
+      ></textarea>
+      <p class="error" id="content-error">
+        @if (hasError('content')) {
+          গল্প অন্তত ৫০ অক্ষরের হতে হবে, আর ৫০ হাজারের বেশি নয়।
+        }
+      </p>
+
+      @if (status() === 'error') {
+        <p class="error" role="alert">
+          গল্পটি জমা হয়নি। আপনার লেখা মুছে যায়নি, একটু পরে আবার চেষ্টা করুন।
+        </p>
+      }
+
+      <button type="submit" [disabled]="status() === 'sending'">
+        {{ status() === 'sending' ? 'জমা হচ্ছে...' : 'জমা দিন' }}
+      </button>
+    </form>
+  }
+</section>
